@@ -47,18 +47,22 @@ class Loan(Base):
     __tablename__ = "loan"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[str] = mapped_column(String(100))
-    tool_id: Mapped[str] = mapped_column(String(100))
-    date_start: Mapped[str] = mapped_column(String(100))
-    date_end: Mapped[str] = mapped_column(String(50))
-    starus: Mapped[str] = mapped_column(String(11))
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    tool_id: Mapped[int] = mapped_column(ForeignKey("tool.id"))
+    date_start: Mapped[datetime.date] = mapped_column(Date)
+    date_end: Mapped[datetime.date] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(50), default="En cours")
+    user: Mapped["User"] = relationship(back_populates="loans")
+    tool: Mapped["User"] = relationship(back_populates="loans")
 
 class Reservation(Base):
     __tablename__ = "reservation"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[str] = mapped_column(String(100))
-    tool_id: Mapped[str] = mapped_column(String(100))
-    date_start: Mapped[str] = mapped_column(String(100))
-    date_end: Mapped[str] = mapped_column(String(50))
-    starus: Mapped[str] = mapped_column(String(11))
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    tool_id: Mapped[int] = mapped_column(ForeignKey("tool.id"))
+    date_start: Mapped[datetime.date] = mapped_column(Date)
+    date_end: Mapped[datetime.date] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(50), default="En cours")
+    user: Mapped["User"] = relationship(back_populates="loans")
+    user: Mapped["User"] = relationship(back_populates="loans")
