@@ -1,5 +1,4 @@
 import customtkinter
-import customtkinter
 
 
 class LoginPage(customtkinter.CTkFrame):
