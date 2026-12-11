@@ -8,6 +8,7 @@ from pages.borrowers import Borrowers
 from pages.loans import Loans
 from pages.history import History
 
+
 NAV = [("dash", "⌂", "Tableau de bord", Dashboard), ("cats", "▣", "Catégories", Categories),
        ("equip", "▤", "Équipements", Equipments), ("borrow", "♙", "Emprunteurs", Borrowers),
        ("loans", "↗", "Prêts / Retours", Loans), ("hist", "◷", "Historique", History)]
