@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from core.sql import Base
+from sql import Base
 
 engine = create_engine("sqlite:///materia.db")
 
